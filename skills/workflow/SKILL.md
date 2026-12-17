@@ -75,6 +75,7 @@ This skill decides when and in what order; these skills decide how. Load the one
 | Any animation or motion | `motion` |
 | Before calling any UI done: the 20 tells and the detector | `anti-slop` |
 | A deep, multi-lens design audit of a file, component or route | suggest `/design-grill` to the user (costly, their call) |
+| A test suite that breaks on refactors or keeps tests nothing can turn red | suggest `/prune-tests` to the user (it deletes tests, their call) |
 | Visual references before designing | `design-inspiration-index` |
 | Prose, articles, docs, README and email copy, in English or French | `writing` |
 | French copy (Québec or France) | `french-typography` |

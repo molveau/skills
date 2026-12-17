@@ -2,6 +2,13 @@
 
 All notable changes to this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-12-17
+
+### Added
+
+- `prune-tests` skill, run only when you type `/prune-tests [path]`: names the behavior each test guards, deletes copies, history checks and tautologies, rewrites mirrors and implementation checks against what callers see, removes production code that existed only for tests, and reports a ledger of every verdict. Guard tests that enforce a written rule are kept.
+- `workflow` suggests `/prune-tests` for a suite that breaks on refactors.
+
 ## [1.8.1] - 2026-11-18
 
 ### Changed
