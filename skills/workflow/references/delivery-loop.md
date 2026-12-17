@@ -42,7 +42,8 @@ How to ask:
   commands, then short stories ("As a returning customer, I can reorder from my history in two taps").
   States come from the flow, not from the happy path.
 - **Bite-sized tasks.** Each task is one coherent change an implementer can finish and test in one go:
-  the files it creates or modifies, the test that proves it, the command that verifies it, and its done
+  the files it creates or modifies, the behaviors it guards (one sentence each, none for a task with no
+  behavior of its own) and the existing tests that cover them, the command that verifies it, and its done
   condition. If a task needs "and then" twice, split it.
 - **Order by dependency.** Data and contracts before the code that uses them; shared modules before their
   callers. Mark which tasks are independent (read-only or non-overlapping files) and could run in parallel.
@@ -64,8 +65,8 @@ How to ask:
 5. Refactor with the tests green.
 6. Repeat for the next behaviour.
 
-Applies to every feature and every bugfix. Test behaviour through public interfaces, not implementation
-details, so refactors do not break tests. Code written before its test is deleted and redone test-first,
+Applies to every feature and every bugfix. The `tests` skill decides which test: one per behaviour, through
+the public interface, extending an existing test when one already goes red on it. Code written before its test is deleted and redone test-first,
 not "tested afterwards".
 
 ### One fresh implementer per bounded task
@@ -76,7 +77,8 @@ not "tested afterwards".
 - One task at a time per implementer. It finishes, tests and reports before the next one starts.
 - **A reviewer per task**, in two passes:
   1. *Spec compliance*: does the change do what the task asked, all of it and nothing more?
-  2. *Quality*: naming, structure, tests that test behaviour, no dead code, project conventions.
+  2. *Quality*: naming, structure, each new test checked against the kinds in the `tests` skill, no dead
+     code, project conventions.
   Fix what the reviewer finds, then have it check again before moving on.
 - **Parallel only when safe.** Run tasks side by side only when they are read-only (research, search,
   audits) or touch files that do not overlap. Two implementers editing the same file produce conflicts and

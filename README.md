@@ -1,6 +1,6 @@
 # Molveau skills
 
-Eighteen agent skills from [Molveau Studio](https://www.molveau.ca/?utm_source=github&utm_medium=readme&utm_campaign=skills), a web studio in Montréal. Thirteen of them cover a domain (anti-slop, UI, motion, UX, French typography, Law 25, professional advertising rules, bilingual Next.js, SaaS, showcase sites, paid booking, local AI visibility, writing) and route to the best material on it; two more are a deep design audit and an inspiration index; the last one is the delivery workflow that ties them together. Most of the domain material comes from other authors' open skills, kept in this repo as pinned, unedited copies and checked against upstream every week. Four skills are Molveau's own research, not material from other authors: professional advertising rules, paid booking, local AI visibility and bilingual Next.js. You install one skill instead of a dozen, and the work is split by task, so the agent opens the right file instead of loading everything.
+Twenty agent skills from [Molveau Studio](https://www.molveau.ca/?utm_source=github&utm_medium=readme&utm_campaign=skills), a web studio in Montréal. Thirteen of them cover a domain (anti-slop, UI, motion, UX, French typography, Law 25, professional advertising rules, bilingual Next.js, SaaS, showcase sites, paid booking, local AI visibility, writing) and route to the best material on it; two more are a deep design audit and an inspiration index; the delivery workflow ties them together, with a tests skill that keeps each new test tied to a behavior and a pruning pass for the suites that already drifted. Most of the domain material comes from other authors' open skills, kept in this repo as pinned, unedited copies and checked against upstream every week. Four skills are Molveau's own research, not material from other authors: professional advertising rules, paid booking, local AI visibility and bilingual Next.js. You install one skill instead of a dozen, and the work is split by task, so the agent opens the right file instead of loading everything.
 
 ## See it work
 
@@ -24,6 +24,8 @@ A dashboard vibecoded by Claude Sonnet, unslopped by Claude Opus with the `anti-
 | `design-grill` | Deep read-only design audit: seven lenses (tokens, craft, motion, layout, accessibility, copy, heuristics) and one ranked report. Uses Claude Code's Workflow tool and several agents, so it costs more; a manual fallback is documented. Runs only when you type `/design-grill` | Molveau only | `merge-findings` and three helpers |
 | `design-inspiration-index` | Routes a need (hero, navbar, CTA, motion, icons, brand) to the best public gallery or registry | Molveau only | none |
 | `workflow` | How to deliver with a coding agent: clarify, plan, test first, one implementer and one reviewer per task, verify, git hygiene, status and result reports; routes each step to the skills above | Molveau only | none |
+| `tests` | Which tests to write and how: one test per behavior, through the public surface, with literal expected values, each seen red; the five kinds of tests that guard nothing; how plans, subagent briefs and reviews keep copies from piling up | Molveau only | none |
+| `prune-tests` | Prunes a test suite to the tests that go red on a regression of intended behavior; deletes or rewrites the rest (copies, history, tautologies, mirrors, implementation checks) and reports a ledger of every verdict. Runs only when you type `/prune-tests` | Molveau only | none |
 | `ordre-pro-advertising` | Advertising rules for the site of a Québec regulated professional (lawyer, mortgage or real estate broker, inspector, psychologist, physician), with a pass, fix or n.a. report per rule; not legal advice | Molveau only | none |
 | `paid-booking` | Paid booking for a professional's or studio's site: deposit or full payment, no-show fees, refund and receipt policy, a safe form and a Stripe test-mode check | Molveau only | none |
 | `local-ai-visibility` | Gets a small local business found and cited by ChatGPT, Perplexity, Claude, Copilot and Google AI Overviews, with a checker for the site | Molveau only | `check-ai-visibility` |
@@ -35,11 +37,11 @@ How each skill compares with the other open skills on its subject, and when to i
 
 ## Install
 
-All eighteen, with the [skills CLI](https://github.com/vercel-labs/skills) (Claude Code, Codex, Cursor and other agents that read `SKILL.md`):
+All twenty, with the [skills CLI](https://github.com/vercel-labs/skills) (Claude Code, Codex, Cursor and other agents that read `SKILL.md`):
 
 ```sh
-npx skills add molveau/skills                  # all eighteen, in this project
-npx skills add molveau/skills -g               # all eighteen, for every project
+npx skills add molveau/skills                  # all twenty, in this project
+npx skills add molveau/skills -g               # all twenty, for every project
 npx skills add molveau/skills -s anti-slop     # just one
 ```
 
@@ -49,9 +51,9 @@ Or one bundle:
 |---|---|
 | Design | `npx skills add molveau/skills -s anti-slop -s ui -s ux -s motion -s design-grill -s design-inspiration-index -s writing` |
 | Québec | `npx skills add molveau/skills -s french-typography -s loi-25-website -s ordre-pro-advertising -s bilingual-next` |
-| Playbooks | `npx skills add molveau/skills -s saas -s vitrine -s workflow -s paid-booking -s local-ai-visibility -s seo -s geo` |
+| Playbooks | `npx skills add molveau/skills -s saas -s vitrine -s workflow -s tests -s prune-tests -s paid-booking -s local-ai-visibility -s seo -s geo` |
 
-In Claude Code, all eighteen as one plugin, with the commands, agents, MCP server and hook described below:
+In Claude Code, all twenty as one plugin, with the commands, agents, MCP server and hook described below:
 
 ```
 /plugin marketplace add molveau/skills

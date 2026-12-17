@@ -27,8 +27,8 @@ verification. Before each step, read its section in `references/delivery-loop.md
 3. **Plan** (§3). Break the work into bite-sized tasks, each with its files, its test and its done condition.
    For anything user-facing, write the user flow and the user stories first: good UX is planned, not
    patched.
-4. **Implement test-first** (§4). Red, then green, then refactor, for every feature and every bugfix. One fresh
-   implementer per bounded task; a reviewer per task (spec compliance first, then quality). For a bug, start with §4 Debugging (reproduce, root cause, regression test).
+4. **Implement test-first** (§4). Red, then green, then refactor, for every feature and every bugfix;
+   the `tests` skill decides which test, and whether one is needed. One fresh implementer per bounded task; a reviewer per task (spec compliance first, then quality). For a bug, start with §4 Debugging (reproduce, root cause, regression test).
 5. **Review** (§5). After substantive work, run a code review on the whole change. Resolve every confident,
    material finding, then review again. UI is reviewed by the decision owner on a mockup, not by an
    automated visual pass.
@@ -75,6 +75,7 @@ This skill decides when and in what order; these skills decide how. Load the one
 | Any animation or motion | `motion` |
 | Before calling any UI done: the 20 tells and the detector | `anti-slop` |
 | A deep, multi-lens design audit of a file, component or route | suggest `/design-grill` to the user (costly, their call) |
+| A test suite that breaks on refactors or keeps tests nothing can turn red | suggest `/prune-tests` to the user (it deletes tests, their call) |
 | Visual references before designing | `design-inspiration-index` |
 | Prose, articles, docs, README and email copy, in English or French | `writing` |
 | French copy (Québec or France) | `french-typography` |

@@ -188,7 +188,7 @@ test('every vendor folder has LICENSE and SOURCE.md', () => {
 const BUNDLES = {
   design: ['anti-slop', 'ui', 'ux', 'motion', 'design-grill', 'design-inspiration-index', 'writing'],
   quebec: ['french-typography', 'loi-25-website', 'ordre-pro-advertising', 'bilingual-next'],
-  playbooks: ['saas', 'vitrine', 'workflow', 'paid-booking', 'local-ai-visibility', 'seo', 'geo'],
+  playbooks: ['saas', 'vitrine', 'workflow', 'tests', 'prune-tests', 'paid-booking', 'local-ai-visibility', 'seo', 'geo'],
 };
 
 // The plugin is the skills/ folder only, so tests, fixtures, the example video and the repo scripts stay
@@ -363,7 +363,7 @@ test('README documents the MCP server and the hook; anti-slop points to both', (
 
 test('skillDirs leaves out the plugin component folders', () => {
   for (const d of COMPONENT_DIRS) assert.ok(!skillDirs().includes(d), `${d} counted as a skill`);
-  assert.equal(skillDirs().length, 18);
+  assert.equal(skillDirs().length, 20);
 });
 
 // Commands and agents: the Anthropic directory's screens read a dollar placeholder as an environment
@@ -607,6 +607,32 @@ test('design-grill is user-invoked', () => {
   const desc = String(data.description ?? '');
   assert.ok(desc.length >= 40, 'description too short');
   assert.ok(!/use when/i.test(desc), 'description is a trigger list, not a human summary');
+});
+
+test('tests is model-invoked and holds the kinds; prune-tests and workflow defer to it', () => {
+  const text = readFileSync(join(SKILLS, 'tests', 'SKILL.md'), 'utf8');
+  const { data } = parseFrontmatter(text);
+  assert.notEqual(data['disable-model-invocation'], 'true', 'tests must fire on its own, in subagents too');
+  assert.match(String(data.description ?? ''), /TDD/, 'the description must catch the red step of TDD');
+  for (const kind of ['Copy', 'History', 'Tautology', 'Mirror', 'Implementation']) {
+    assert.ok(text.includes(`**${kind}**`), `tests does not define the ${kind} kind`);
+  }
+  assert.match(text, /^## Done when$/m, 'tests has no Done when section');
+  const prune = readFileSync(join(SKILLS, 'prune-tests', 'SKILL.md'), 'utf8');
+  assert.ok(prune.includes('`tests` skill'), 'prune-tests does not load the tests skill');
+  assert.ok(!prune.includes('**Tautology**'), 'prune-tests repeats the kinds instead of pointing at tests');
+  assert.ok(readFileSync(join(SKILLS, 'workflow', 'SKILL.md'), 'utf8').includes('`tests`'), 'workflow does not route test writing to tests');
+});
+
+test('prune-tests is user-invoked, ends on a ledger, and workflow suggests it', () => {
+  const text = readFileSync(join(SKILLS, 'prune-tests', 'SKILL.md'), 'utf8');
+  const { data } = parseFrontmatter(text);
+  assert.equal(data['disable-model-invocation'], 'true', 'prune-tests deletes tests: it must only run when typed');
+  const desc = String(data.description ?? '');
+  assert.ok(!/use when/i.test(desc), 'description is a trigger list, not a human summary');
+  assert.match(text, /^## Done when$/m, 'prune-tests has no Done when section');
+  assert.ok(text.includes('ledger'), 'prune-tests does not report a ledger of verdicts');
+  assert.ok(readFileSync(join(SKILLS, 'workflow', 'SKILL.md'), 'utf8').includes('/prune-tests'), 'workflow does not suggest /prune-tests');
 });
 
 test('skills suggest /design-grill instead of running it', () => {
