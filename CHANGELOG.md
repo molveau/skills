@@ -2,6 +2,14 @@
 
 All notable changes to this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-12-17
+
+### Added
+
+- `tests` skill: which tests to write and how, so each one goes red on a regression of intended behavior. One test per behavior, through the public surface, with literal expected values, each seen red for the right reason. Defines the five kinds of tests that guard nothing (copy, history, tautology, mirror, implementation) and the guard exception, and how plans, subagent briefs and reviews keep copies from piling up. Fires on the red step of TDD, in subagents too.
+- `prune-tests` skill, run only when you type `/prune-tests [path]`: names the behavior each test guards, deletes copies, history checks and tautologies, rewrites mirrors and implementation checks against what callers see, removes production code that existed only for tests, and reports a ledger of every verdict. Guard tests that enforce a written rule are kept. Its verdicts come from the `tests` skill.
+- `workflow` routes test writing to `tests` and suggests `/prune-tests` for a suite that breaks on refactors.
+
 ## [1.8.1] - 2026-11-18
 
 ### Changed
