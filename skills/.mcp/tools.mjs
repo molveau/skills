@@ -15,7 +15,7 @@ const SKILLS_DIR = fileURLToPath(new URL('..', import.meta.url));
 
 export const SKILLS = [
   'anti-slop', 'design-grill', 'design-inspiration-index', 'french-typography', 'loi-25-website',
-  'motion', 'saas', 'ui', 'ux', 'vitrine', 'workflow', 'prune-tests', 'writing',
+  'motion', 'saas', 'ui', 'ux', 'vitrine', 'workflow', 'tests', 'prune-tests', 'writing',
   'ordre-pro-advertising', 'paid-booking', 'local-ai-visibility', 'bilingual-next', 'seo', 'geo',
 ];
 

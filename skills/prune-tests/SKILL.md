@@ -7,10 +7,10 @@ disable-model-invocation: true
 
 # Prune tests
 
-A test earns its place when it goes **red** on a regression of intended behavior, and only then. Intended
-behavior is what a user, a caller or a stated rule relies on: a price, a refusal, a saved record, an error
-message, an invariant written in the project's docs. Every other test is cost: it slows the suite, breaks on
-refactors and tells the agent that copies it what a test should look like.
+A test earns its place when it goes **red** on a regression of intended behavior, and only then; the `tests`
+skill defines both. Every other test is cost: it slows the suite, breaks on refactors and tells the agent
+that copies it what a test should look like. This skill clears an existing suite; `tests` keeps new ones from
+piling up again.
 
 Scope: the path given as argument, or the whole suite. Work on a branch, so the diff is the review.
 
@@ -21,24 +21,16 @@ pre-existing, with its error.
 
 ## 2. Name what each test guards
 
+Load the `tests` skill first: its table of kinds that do not earn a place, and its rule on guards, are the
+verdicts here.
+
 For each test, write the behavior it guards in one sentence a user or caller would recognize ("a refund
 above the paid amount is refused"). Then give it one verdict:
 
 - **Keep.** It goes red when that behavior regresses, and stays green through a refactor that keeps it.
-- **Rewrite.** It guards real behavior, but through the implementation. Point it at what callers see.
-- **Delete.** It matches one of the kinds below.
-
-| Kind | Tells | Verdict |
-|---|---|---|
-| **Copy** | Another test already goes red on the same regression. | Delete the weaker one; name the survivor. |
-| **History** | It asserts that removed code stays removed (an old path, a dropped feature, a deleted export). Bringing that code back would be a decision, not a regression. | Delete. |
-| **Tautology** | No change to the code under test can turn it red: it checks the framework or the browser (a button renders, a click fires), what the type system already proves, or a mock of the unit under test. | Delete. |
-| **Mirror** | The expected value is computed with the same logic as the code, so a wrong result still passes. | Rewrite with a literal expected value. |
-| **Implementation** | It reads private state, internal call order, which helper ran, or a broad snapshot of markup. | Rewrite against the public result, or delete when nothing public depends on it. |
-
-A test that reads source text is a **guard** when it enforces a rule the project wrote down (no secret in
-scripts, a lint ratchet, a removed security hole staying closed). A regression there is the rule breaking,
-so a guard is kept. The test is history only when nothing would go wrong if the old code came back.
+  Guards are kept.
+- **Rewrite.** It guards real behavior through a Mirror or the Implementation. Point it at what callers see.
+- **Delete.** It is a Copy (name the survivor), History or a Tautology.
 
 Done when every test in scope has a sentence and a verdict, and every Copy names its survivor.
 
