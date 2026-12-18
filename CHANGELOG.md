@@ -2,6 +2,12 @@
 
 All notable changes to this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] - 2026-12-18
+
+### Added
+
+- `writing`: a thirteenth tell, `reassurance` (house): closing sentences that only reassure or talk about the message itself, in English and French (« Il n’y a rien à faire », « Vous recevez ce courriel… », "Thanks for using"). `check_writing` reports them.
+
 ## [1.9.0] - 2026-12-17
 
 ### Added
