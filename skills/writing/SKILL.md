@@ -1,13 +1,13 @@
 ---
 name: writing
-description: Removes the AI-written sound from prose, in English and French (README, docs, copy, email, UI strings). Use when a text sounds generated, generic or AI-written, when asked to de-AI or humanize it, or on "relis ce texte" or "ça sonne IA". Includes a checker for 12 tells and a rewrite method.
+description: Removes the AI-written sound from prose, in English and French (README, docs, copy, email, UI strings). Use when a text sounds generated, generic or AI-written, when asked to de-AI or humanize it, or on "relis ce texte" or "ça sonne IA". Includes a checker for 13 tells and a rewrite method.
 ---
 
 # Writing
 
 AI-written prose fails in the same predictable ways: it clears its throat before the point, praises
 everything, hedges, lists with stock connectors and closes with a summary nobody asked for. This skill
-lists twelve of those tells, in English and in French, with a script that finds them and a method to
+lists thirteen of those tells, in English and in French, with a script that finds them and a method to
 rewrite them.
 
 ## What it covers
@@ -35,6 +35,7 @@ rewrite them.
 | `whether-you` | House | "Whether you're a X or a Y" | « Que vous soyez X ou Y » | Name who it is for. |
 | `chat-filler` | House | "I hope this helps", "feel free to" | « N’hésitez pas à », « j’espère que cela vous aide » | Cut it. |
 | `slogan` | House | "Week after week", "from A to Z", "to share or to print", "who did what" | « Entrée par entrée », « de l’arrivée à la sortie », « à analyser ou à soumettre » | Say what is there: the contents, one row per what, how many. |
+| `reassurance` | House | "There is nothing to do", "You're receiving this email because…", "Thanks for using" | « Il n’y a rien à faire », « Vous recevez ce courriel… », « Merci d’utiliser » | Stop after the fact or the next step. |
 
 Matching ignores case, needs whole words, and accepts both apostrophes and the French spaces. In
 `listing-words`, "first and foremost" and "en premier lieu" always count; the other connectors count only

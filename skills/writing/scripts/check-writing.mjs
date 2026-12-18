@@ -12,7 +12,7 @@ const MAX_BYTES = 2_000_000;
 
 export const RULES = [
   'transition-opener', 'scene-setting', 'hedging', 'inflated', 'listing-words', 'cliche-conclusion',
-  'buzzword-verb', 'em-dash', 'not-x-but-y', 'whether-you', 'chat-filler', 'slogan',
+  'buzzword-verb', 'em-dash', 'not-x-but-y', 'whether-you', 'chat-filler', 'slogan', 'reassurance',
 ];
 
 const AP = '[\'\u2019]';
@@ -35,6 +35,7 @@ const PHRASES = {
     'cliche-conclusion': ['in summary', 'in conclusion', 'to sum up', 'moving forward', 'at the end of the day', 'all in all'],
     'buzzword-verb': ['leverage', 'leverages', 'leveraging', 'operationalize', 'operationalizes', 'operationalizing', 'utilize', 'utilizes', 'utilizing', 'empower', 'empowers', 'empowering', 'unlock', 'unlocks', 'unlocking', 'streamline', 'streamlines', 'streamlining', 'supercharge', 'supercharges', 'supercharging', 'elevate', 'elevates', 'elevating', 'harness', 'harnesses', 'harnessing', 'revolutionize', 'revolutionizes', 'revolutionizing', 'delve', 'delves', 'delving'],
     'chat-filler': ['i hope this helps', 'feel free to', "don't hesitate to", 'great question', "let's dive in"],
+    reassurance: ['nothing to do', 'no action is needed', 'no action needed', 'no action is required', 'no action required', "you're all set", 'you are all set', "you're receiving this email", 'you are receiving this email', 'this email was sent', 'thanks for using', 'thank you for using'],
   },
   fr: {
     'transition-opener': ['il est important de noter', 'il convient de souligner', 'il est à noter', 'force est de constater'],
@@ -44,6 +45,7 @@ const PHRASES = {
     'cliche-conclusion': ['en résumé', 'en conclusion', 'pour conclure', 'en somme', 'en définitive', 'au final'],
     'buzzword-verb': ['tirer parti', 'tirez parti', 'tirons parti', 'booster', 'boostez', 'boostons', 'impacter', 'impacté', 'impactée', 'impactés', 'impactées', 'dynamiser', 'dynamisez', 'propulser', 'propulsez', 'révolutionner', 'révolutionnez', 'sublimer', 'sublimez'],
     'chat-filler': ["n'hésitez pas à", "j'espère que cela vous aide", 'excellente question', 'plongeons', "au plaisir d'échanger", 'je serais ravi de'],
+    reassurance: ['rien à faire', "aucune action n'est requise", 'aucune action requise', 'tout est en ordre', 'vous recevez ce courriel', 'ce courriel a été envoyé', "merci d'utiliser"],
   },
 };
 
