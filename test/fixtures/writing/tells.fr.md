@@ -10,3 +10,5 @@ Que vous soyez designer ou développeur, lisez la suite.
 N’hésitez pas à m’écrire.
 
 Les ventes de la boutique, semaine après semaine.
+
+Votre facture est jointe. Il n’y a rien à faire.

@@ -10,3 +10,5 @@ Whether you're a designer or a developer, read on.
 I hope this helps.
 
 Sales figures, week after week.
+
+Your invoice is attached. There is nothing to do.

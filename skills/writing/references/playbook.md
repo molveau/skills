@@ -129,3 +129,14 @@ Read for the shapes it cannot see. Each one guesses at the reader instead of nam
 - An explanation of what everyone knows: "Spreadsheet, one sheet per domain" under XLSX. The format
   name is enough; help text follows `ux` playbook §2.
 - A narration of the interface: "the list scrolls, search narrows it". Show the count instead: "12 of 100".
+
+## House: reassurance (`reassurance`)
+
+A last sentence that only reassures, or that talks about the message itself. It carries no fact, and it
+can be false (an invoice that is "already paid, nothing to do" may be awaiting a transfer). Say what
+happened, what to do and by when, then stop.
+
+- Before: Your invoice is attached. It is already paid: there is nothing to do. Thanks for using the app!
+- After: Your invoice FAC-2026-0142 is attached.
+- Avant : Votre facture est jointe. Elle est déjà payée : il n’y a rien à faire. Merci d’utiliser l’application !
+- Après : Votre facture FAC-2026-0142 est jointe.

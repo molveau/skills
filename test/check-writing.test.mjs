@@ -14,10 +14,10 @@ const DASH = '—';
 const run = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
 const rulesOf = (text, opts) => checkWriting(text, opts).map((f) => f.rule);
 
-test('RULES lists the twelve rule ids in order', () => {
+test('RULES lists the thirteen rule ids in order', () => {
   assert.deepEqual(RULES, [
     'transition-opener', 'scene-setting', 'hedging', 'inflated', 'listing-words', 'cliche-conclusion',
-    'buzzword-verb', 'em-dash', 'not-x-but-y', 'whether-you', 'chat-filler', 'slogan',
+    'buzzword-verb', 'em-dash', 'not-x-but-y', 'whether-you', 'chat-filler', 'slogan', 'reassurance',
   ]);
   assert.ok(EXTS.has('.md') && EXTS.has('.json') && EXTS.has('.txt') && EXTS.has('.mdx'));
 });
@@ -40,6 +40,7 @@ const EN = {
   'whether-you': "Whether you're a designer or a developer, read on.",
   'chat-filler': 'I hope this helps.',
   slogan: 'Sales figures, week after week.',
+  reassurance: 'Your invoice is attached. There is nothing to do.',
 };
 const FR = {
   'transition-opener': 'Il est important de noter que l’API est lente.',
@@ -54,6 +55,7 @@ const FR = {
   'whether-you': 'Que vous soyez designer ou développeur, lisez la suite.',
   'chat-filler': 'N’hésitez pas à m’écrire.',
   slogan: 'Les ventes de la boutique, semaine après semaine.',
+  reassurance: 'La facture est jointe. Il n’y a rien à faire.',
 };
 
 for (const [lang, table] of [['en', EN], ['fr', FR]]) {
@@ -304,5 +306,16 @@ test('every rule id has its row in SKILL.md and its section in the playbook', ()
     assert.match(skill, new RegExp('^\\| `' + rule + '` \\|', 'm'), 'SKILL.md lacks a row for ' + rule);
     assert.match(playbook, new RegExp('^## .*\\(`' + rule + '`\\)$', 'm'), 'playbook lacks a section for ' + rule);
   }
-  assert.match(skill, /checker for 12 tells/);
+  assert.match(skill, /checker for 13 tells/);
+});
+
+test('reassurance: closers and sentences about the message itself, never the fact before them', () => {
+  assert.deepEqual(rulesOf('No action is needed on your side.'), ['reassurance']);
+  assert.deepEqual(rulesOf("You're receiving this email because you signed up."), ['reassurance']);
+  assert.deepEqual(rulesOf('Thanks for using the app.'), ['reassurance']);
+  assert.deepEqual(rulesOf('Aucune action n’est requise de votre part.'), ['reassurance']);
+  assert.deepEqual(rulesOf('Vous recevez ce courriel car vous êtes inscrit.'), ['reassurance']);
+  assert.deepEqual(rulesOf('Merci d’utiliser l’application.', { lang: 'fr' }), ['reassurance']);
+  assert.deepEqual(rulesOf('Restore your account before January 15.'), []);
+  assert.deepEqual(rulesOf('Rétablissez votre compte avant le 15 janvier.'), []);
 });
