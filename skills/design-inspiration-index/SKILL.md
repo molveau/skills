@@ -32,7 +32,8 @@ A retrieval map: "I need inspiration for X, so go to source Y." It is an index o
 | Theme generation for shadcn | shadcnstudio.com | free community tier |
 | A retro or pixel-art look | 8bitcn.com | shadcn restyle, niche by design |
 | Accessible components on React Aria (not Radix) | intentui.com | does not mix cleanly with Radix-based shadcn |
-| An icon or SVG | lucide.dev (default), react-icons, reicon.dev, hugeicons.com | Lucide is the shadcn default, stroke style; react-icons bundles many sets including brand logos; Reicon has outline and filled; Hugeicons is large and freemium |
+| A component kit matched to the product's tone | bencho.dev (playful, consumer), design.how (general purpose), coss.com/ui (work, enterprise) | one kit per product; take its real code and states, restyle to the project's tokens |
+| An icon or SVG | hugeicons.com (playful: filled, rounded), phosphoricons.com (work, enterprise), reicon.dev, react-icons, lucide.dev | choose by the product's tone; Lucide is the shadcn default, so `anti-slop` tell 10 flags it unless the project chose it; react-icons bundles many sets including brand logos; Reicon has outline and filled; Hugeicons is freemium |
 | Mobile app flows and screens | Mobbin | login required; use its MCP server if you have it, otherwise the site |
 | A famous brand's design system written out | the awesome-design-md repo (github.com/VoltAgent/awesome-design-md) | read two or three before defining a design language |
 | A named UX principle for a review finding | lawsofux.com | cite the law by name: Fitts, Hick, Jakob, Peak-End |
@@ -48,7 +49,7 @@ Both need a login and are best queried through an MCP server if you have one con
 
 Verify before relying; sites change.
 
-- Open and free, no login: landing.love, navbar.gallery, cta.gallery, 60fps.design, collected.li, siteofsites.co, unmatchedstyle.com, recent.design, designspells.com, lucide.dev, reicon.dev, component.gallery, saaspo.com.
+- Open and free, no login: landing.love, navbar.gallery, cta.gallery, 60fps.design, collected.li, siteofsites.co, unmatchedstyle.com, recent.design, designspells.com, lucide.dev, reicon.dev, phosphoricons.com, component.gallery, saaspo.com.
 - Freemium (browse free, pay for assets or the full library): craftwork.design, rebrand.gallery, hugeicons.com, refero.design.
 - Login or MCP: Mobbin, refero.design.
 

@@ -176,6 +176,8 @@ read what" in `SKILL.md`). Tags and credits are at the end.
   Never their own colours, never in tinted squares or circles. [unslop] [taste]
 - The set is chosen per project and imported through ONE local module (for example `@/components/icons`)
   so it is swappable; Lucide is not the default because shadcn ships it. [Molveau]
+- The set follows the character (§2): a filled, rounded set (Hugeicons) for a playful consumer product,
+  Phosphor for a work or enterprise tool; filled or stroked is one decision for the whole product. [Molveau]
 - Drop icons that add nothing; a category that needs colour gets a functional status dot (unlike §4's
   decorative ones); the AI sparkle goes. [unslop]
 
@@ -191,6 +193,9 @@ read what" in `SKILL.md`). Tags and credits are at the end.
   behind `@media (hover: hover) and (pointer: fine)`; focus rings: `ux` §12. [unslop] [taste] [Molveau]
 - Counts and meta are quiet text, shortcuts small keycaps; `PRO`, `New`, `Beta` badges go or become
   quiet text; no eyebrow chip above a headline. [unslop] [taste] [Molveau]
+- **Avatars**: the person's photo, else a mark generated from their id in the product's own style
+  (dither, shape, pattern); initials on a grey circle are the kit default. [Molveau]
+- Adjacent actions and options part by space; a vertical rule sits only inside a split button. [Molveau]
 - Active state: a small surface step with a hairline highlight. The logo is the name in the main family
   plus a flat mark; a slop logo (emoji, sparkle tile, glossy orb, gradient wordmark) is redrawn flat in
   one colour; never rename the product. [unslop]
@@ -242,6 +247,8 @@ read what" in `SKILL.md`). Tags and credits are at the end.
 - Give it a face: mark and name at the top of the shell, scope as switcher or breadcrumb, one element
   only this product has, the hue on the main data element, words of the trade in labels. A tidy kit
   (stock face, `#f8f8f8` ground, white 12px cards, no data hue) is the next tell. [taste]
+- Explanations wait behind a tooltip, an expand or the empty state, or sit inside the container they
+  explain; titles and controls carry no loose paragraph (a field's requirement stays visible: `ux` §8). [Molveau]
 - Shell: labelled sidebar 224-280 on the page ground, never dark or saturated on a light canvas; rows
   32-36 with 2-4 between; section labels 24 above, 8 below, grey sentence case; active item a neutral pill.
   Top bar 44-64 only if it holds search, switcher or object name. Content fluid, 24-32 padding, capped
