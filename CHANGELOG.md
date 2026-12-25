@@ -2,6 +2,17 @@
 
 All notable changes to this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `anti-slop`: four product UI rules in the playbook. The icon set follows the product's character (§9), avatars are a photo or a generated mark instead of initials, adjacent options part by space (§10), and explanations sit behind a tooltip or inside their container on app screens (§12).
+- `design-inspiration-index`: a component kit row chosen by product tone (bencho.dev, design.how, coss.com/ui) and Phosphor in the icon row.
+
+### Changed
+
+- `design-inspiration-index`: the icon row no longer names Lucide as the default, which contradicted `anti-slop` tell 10.
+
 ## [1.10.0] - 2026-12-18
 
 ### Added
